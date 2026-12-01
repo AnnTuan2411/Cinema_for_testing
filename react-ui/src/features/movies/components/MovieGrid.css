@@ -1,0 +1,26 @@
+/*
+ * Lưới phim CỐ ĐỊNH SỐ CỘT (UI-015): máy tính 4 phim mỗi hàng, chia đều; màn hình hẹp giảm dần 3 → 2 → 1.
+ * Không dùng auto-fill nữa vì khung rộng ra sẽ tự thêm cột (5, 6 phim).
+ */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr; /* mọi hàng cao đều nhau */
+  align-items: stretch;
+  gap: clamp(1rem, 2.2vw, 2rem);
+}
+@media (max-width: 1000px) {
+  .movie-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  .movie-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .movie-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

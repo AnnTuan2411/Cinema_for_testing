@@ -1,0 +1,10 @@
+.my-bookings {
+  display: grid;
+  gap: 1.25rem;
+}
+.my-bookings__movie {
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

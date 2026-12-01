@@ -1,0 +1,81 @@
+.showtime-picker {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.25rem;
+}
+.showtime-picker__days {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.4rem;
+}
+.showtime-picker__days button {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 4.6rem;
+  padding: 0.6rem 0.8rem;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  text-align: center;
+  text-transform: capitalize;
+  transition:
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+.showtime-picker__days button strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+.showtime-picker__days button:hover {
+  border-color: var(--accent);
+}
+.showtime-picker__days button.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.showtime-picker__days button.is-active strong {
+  color: var(--accent-ink);
+}
+.showtime-picker__cinema h3 {
+  font-size: var(--step-1);
+  margin-bottom: 0.75rem;
+}
+.showtime-picker__cinema ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.showtime-picker__slot {
+  cursor: pointer;
+  text-align: left;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 8.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-s);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  transition:
+    border-color 0.2s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+.showtime-picker__slot strong {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1;
+}
+.showtime-picker__slot:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}

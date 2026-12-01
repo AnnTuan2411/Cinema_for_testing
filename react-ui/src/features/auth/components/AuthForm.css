@@ -1,0 +1,35 @@
+.auth {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - var(--header-h));
+  padding: calc(var(--header-h) + 1rem) var(--gutter) 3rem;
+}
+.auth__card {
+  width: min(100%, 26rem);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+}
+.auth__title {
+  font-size: var(--step-2);
+  margin-bottom: 1.5rem;
+}
+.auth__form {
+  display: grid;
+  gap: 1.1rem;
+}
+.auth__error {
+  color: var(--danger);
+  font-size: var(--step--1);
+}
+.auth__switch {
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+.auth__switch a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,148 @@
+/* Màu biểu đồ dùng token của app; đường/thanh dùng màu nhấn, chữ dùng màu chữ (không tô chữ bằng màu dữ liệu). */
+.chart {
+  position: relative;
+  min-width: 0;
+}
+.chart svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+.chart svg:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.chart__grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.chart__axis {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+.chart__tick {
+  fill: var(--text-faint);
+  font-size: 0.75rem;
+  font-family: var(--font-body);
+}
+.chart__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.chart__area {
+  fill: var(--accent);
+  fill-opacity: 0.1;
+}
+.chart__dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+  stroke-width: 2; /* vòng bề mặt: dấu chấm vẫn rõ khi chồng lên đường */
+}
+.chart__value {
+  fill: var(--text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+}
+.chart__cross {
+  stroke: var(--text-faint);
+  stroke-width: 1;
+}
+.chart__tooltip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 0.1rem;
+  min-width: 7rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  font-size: var(--step--1);
+  pointer-events: none;
+  transform: translate(0.9rem, -110%);
+  white-space: nowrap;
+}
+.chart__tooltip--left {
+  transform: translate(calc(-100% - 0.9rem), -110%);
+}
+.chart__tooltip strong {
+  color: var(--text);
+}
+.chart__tooltip-sub {
+  color: var(--text-muted);
+}
+
+.chart__table {
+  margin-top: 0.75rem;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+.chart__table summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.chart__table table {
+  width: 100%;
+  margin-top: 0.6rem;
+  border-collapse: collapse;
+}
+.chart__table th,
+.chart__table td {
+  padding: 0.35rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.chart__table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.topmovies {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.topmovies__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1rem;
+  border-radius: var(--radius-s);
+}
+.topmovies__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.topmovies__value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-weight: 600;
+}
+.topmovies__track {
+  grid-column: 1 / -1;
+  height: 12px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-radius: 0 4px 4px 0;
+  overflow: hidden;
+}
+.topmovies__bar {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  background: var(--accent);
+  border-radius: 0 4px 4px 0; /* đầu dữ liệu bo 4px, gốc vuông */
+  transition: width 0.6s var(--ease-out);
+}
+.topmovies__row:hover .topmovies__bar,
+.topmovies__row:focus-visible .topmovies__bar {
+  background: var(--accent-strong);
+}

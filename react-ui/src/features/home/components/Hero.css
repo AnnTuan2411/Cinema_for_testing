@@ -1,0 +1,90 @@
+.hero {
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 4vw, 3rem));
+  padding-bottom: clamp(1rem, 3vw, 2rem);
+}
+/* Tấm vé: giấy sáng hơn nền, viền mực, bóng cứng; hai nửa vòng khuyết ở chỗ đứt răng cưa */
+.hero__ticket {
+  --notch: 1.4rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--bg-raised);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.hero__main {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 1.25rem;
+  padding: clamp(1.75rem, 5vw, 4rem);
+}
+.hero .hero__title {
+  max-width: 17ch;
+  font-size: clamp(3rem, 1.2rem + 8vw, 8.5rem);
+  line-height: 1.18;
+  letter-spacing: 0.005em;
+}
+.hero__subtitle {
+  max-width: 52ch;
+  font-size: var(--step-1);
+  color: var(--text-muted);
+}
+.hero__stub {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: clamp(12rem, 20vw, 17rem);
+  padding: 2rem 1.5rem;
+  border-left: 2px dashed var(--ink);
+  background: var(--accent);
+}
+.hero__stub .btn--primary {
+  background: var(--ink);
+  color: var(--paper-on-ink);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--paper-on-ink);
+}
+.hero__stub .btn--primary:hover:not(:disabled) {
+  background: var(--velvet);
+}
+.hero__stub::before,
+.hero__stub::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--notch) / -2 - 1px);
+  width: var(--notch);
+  height: var(--notch);
+  background: var(--bg);
+  border: var(--border-ink);
+  border-radius: 50%;
+}
+.hero__stub::before {
+  top: calc(var(--notch) / -2 - 2px);
+  clip-path: inset(50% 0 0 0);
+}
+.hero__stub::after {
+  bottom: calc(var(--notch) / -2 - 2px);
+  clip-path: inset(0 0 50% 0);
+}
+@media (max-width: 720px) {
+  .hero__ticket {
+    grid-template-columns: 1fr;
+  }
+  .hero__stub {
+    border-left: 0;
+    border-top: 2px dashed var(--ink);
+  }
+  .hero__stub::before,
+  .hero__stub::after {
+    display: none;
+  }
+}
+/* Chữ nằm trên ảnh nền (ảnh có z-index 0) */
+.hero__main > :not(.hero-bg):not(.hero-bg__dots) {
+  position: relative;
+  z-index: 1;
+}

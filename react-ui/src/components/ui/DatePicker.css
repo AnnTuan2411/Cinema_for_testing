@@ -1,0 +1,154 @@
+.datepicker__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.2s var(--ease-out);
+}
+.datepicker__trigger:hover {
+  border-color: var(--text-faint);
+}
+.datepicker__trigger:focus-visible,
+.datepicker__trigger[data-state='open'] {
+  border-color: var(--accent);
+  outline: none;
+}
+.datepicker__trigger[data-empty] {
+  color: var(--text-faint);
+}
+.datepicker__trigger svg {
+  flex: none;
+  color: var(--text-muted);
+}
+.datepicker__trigger[data-state='open'] svg {
+  color: var(--accent);
+}
+.datepicker__trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.datepicker__content {
+  z-index: 80;
+  padding: 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-print);
+  animation: dp-in 0.16s var(--ease-out);
+}
+@keyframes dp-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.datepicker__clear {
+  display: block;
+  margin: 0.4rem 0.25rem 0 auto;
+  padding: 0.35rem 0.7rem;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+.datepicker__clear:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* Theo token của app: nền tối, nhấn hổ phách */
+.datepicker__content .rdp-root {
+  --rdp-accent-color: var(--accent);
+  --rdp-accent-background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+  --rdp-day-height: 2.65rem;
+  --rdp-day-width: 2.65rem;
+  --rdp-day_button-height: 2.5rem;
+  --rdp-day_button-width: 2.5rem;
+  --rdp-day_button-border-radius: 0.55rem;
+  --rdp-selected-border: 0;
+  --rdp-today-color: var(--accent-strong);
+  --rdp-outside-opacity: 0.35;
+  --rdp-disabled-opacity: 0.25;
+  --rdp-weekday-opacity: 0.6;
+  --rdp-nav_button-height: 2rem;
+  --rdp-nav_button-width: 2rem;
+  --rdp-nav-height: 2.4rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+}
+.datepicker__content .rdp-day_button {
+  color: inherit;
+  transition: background-color 0.15s var(--ease-out);
+}
+.datepicker__content .rdp-day_button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.datepicker__content .rdp-selected .rdp-day_button {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.datepicker__content .rdp-today:not(.rdp-selected) .rdp-day_button {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+.datepicker__content .rdp-chevron {
+  fill: var(--text-muted);
+}
+.datepicker__content .rdp-button_previous:hover .rdp-chevron,
+.datepicker__content .rdp-button_next:hover .rdp-chevron {
+  fill: var(--accent-strong);
+}
+.datepicker__content .rdp-caption_label {
+  font-weight: 600;
+  color: var(--text);
+}
+/* dropdown tháng/năm của lịch: nền tối, đủ rộng để không cắt chữ */
+.datepicker__content .rdp-month_caption {
+  padding-inline-end: 4.9rem; /* chừa chỗ cho hai nút chuyển tháng ở góc phải */
+}
+.datepicker__content .rdp-dropdowns {
+  gap: 0.4rem;
+}
+.datepicker__content .rdp-caption_label {
+  gap: 0.35rem;
+}
+.datepicker__content .rdp-dropdown {
+  color-scheme: dark;
+  background-color: var(--bg-raised);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.datepicker__content .rdp-dropdown_root {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.3rem 0.25rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+}
+.datepicker__content .rdp-dropdown_root .rdp-caption_label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  white-space: nowrap;
+}
+.datepicker__content .rdp-dropdown_root:focus-within {
+  border-color: var(--accent);
+  outline: none;
+}
+.datepicker__content .rdp-dropdown option {
+  background: var(--surface-2);
+  color: var(--text);
+}

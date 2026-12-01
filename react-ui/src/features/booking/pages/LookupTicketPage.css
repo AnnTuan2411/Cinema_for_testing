@@ -1,0 +1,22 @@
+.lookup {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+.lookup__body {
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+.lookup__form {
+  display: grid;
+  gap: 1.1rem;
+  width: min(100%, 26rem);
+  padding: 1.5rem;
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+}
+.lookup__error {
+  color: var(--danger);
+  font-size: var(--step--1);
+}

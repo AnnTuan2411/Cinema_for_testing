@@ -1,0 +1,283 @@
+.admin__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.5rem 0 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.admin__nav a {
+  padding: 0.7rem 1rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+}
+.admin__nav a:hover {
+  color: var(--text);
+}
+.admin__nav a.active {
+  color: var(--accent-strong);
+  border-bottom-color: var(--accent);
+}
+
+/* Khi cuộn tới form, chừa chỗ cho header cố định */
+.admin-form-anchor {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+.admin-checkin {
+  display: grid;
+  gap: 1rem;
+}
+.admin-checkin__title {
+  font-size: var(--step-2);
+}
+.admin-checkin__results {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.admin-note {
+  font-size: var(--step--1);
+  color: var(--text-faint);
+}
+.admin-error {
+  color: var(--danger);
+  font-size: var(--step--1);
+}
+
+.admin-table-wrap {
+  overflow-x: auto;
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+}
+.admin-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+.admin-table th,
+.admin-table td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.admin-table th {
+  font-weight: 600;
+  color: var(--text-faint);
+  background: var(--bg-raised);
+}
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+.admin-table__actions {
+  display: flex;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.dash {
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+/*
+ * Thẻ số liệu. Lưới đổi theo bề rộng khung chứa (không theo màn hình) nên không còn ô trống:
+ *   hẹp: 2 cột · vừa: 4 cột + thẻ Doanh thu cả hàng · rộng: 6 cột (4 thẻ nhỏ + Doanh thu chiếm 2).
+ * Chữ số tự co theo bề rộng từng thẻ (cqi) nên không bao giờ tràn khung.
+ */
+.admin-table__media {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.admin-thumb {
+  flex: none;
+  width: 2.6rem;
+}
+.admin-thumb--wide {
+  width: 3.6rem;
+}
+.admin-thumb .poster {
+  padding: 0.2rem;
+}
+.admin-thumb .poster__title,
+.admin-thumb .poster__initial,
+.admin-thumb .poster__perfs {
+  display: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  margin: 0;
+}
+@container (min-width: 40rem) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (min-width: 64rem) {
+  .stats {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .stats__item--wide {
+    grid-column: span 2;
+  }
+}
+.stats__item {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: clamp(1rem, 1.6vw, 1.5rem);
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+}
+@container (max-width: 63.99rem) {
+  .stats__item--wide {
+    grid-column: 1 / -1;
+  }
+}
+.stats__item dt {
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+.stats__item dd {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--font-display);
+  /* ~11% bề rộng thẻ: "235.000 ₫" (9 ký tự) luôn vừa; kẹp giữa 1.4rem và 3.2rem */
+  font-size: clamp(1.4rem, 12cqi, 3.2rem);
+  line-height: 1.05;
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stats__item--wide dd {
+  font-size: clamp(1.4rem, 9cqi, 3.2rem);
+}
+
+.dash__charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.dash__panel {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+}
+.dash__panel h2 {
+  font-size: var(--step-1);
+  font-weight: 600;
+}
+@container (min-width: 60rem) {
+  .dash__charts {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.admin-form {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+}
+.admin-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+.admin-form__check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+.admin-form__check input {
+  accent-color: var(--accent);
+}
+.admin-search {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+.admin-search__input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+}
+.admin-search__input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.admin-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.admin-badge--off {
+  color: var(--text-faint);
+  border-style: dashed;
+}
+.admin-form__datetime {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7.5rem;
+  gap: 0.5rem;
+}
+.admin-form__datetime input[type='time'] {
+  color-scheme: dark;
+}
+.admin-form__genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.admin-form__genres legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+.admin-form__genres label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--step--1);
+}
+.admin-form__genres input {
+  accent-color: var(--accent);
+}
+.admin-form__actions {
+  display: flex;
+  gap: 0.6rem;
+}

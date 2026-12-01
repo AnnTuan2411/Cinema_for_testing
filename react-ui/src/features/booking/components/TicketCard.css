@@ -1,0 +1,118 @@
+.ticket {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+.ticket::before,
+.ticket::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--stub-w, 9.5rem) - 0.6rem);
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: var(--border-ink);
+}
+.ticket::before {
+  top: -0.65rem;
+}
+.ticket::after {
+  bottom: -0.65rem;
+}
+.ticket__main {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+}
+.ticket__status {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+.ticket--cancelled .ticket__status,
+.ticket--expired .ticket__status {
+  color: var(--text-faint);
+}
+.ticket--paid .ticket__status {
+  color: var(--ok);
+}
+.ticket__movie {
+  font-size: var(--step-2);
+  overflow-wrap: anywhere;
+}
+.ticket__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+}
+.ticket__facts dt {
+  font-size: var(--step--1);
+  color: var(--text-faint);
+}
+.ticket__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ticket__items {
+  grid-column: 1 / -1;
+}
+.ticket__items ul {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ticket__items li {
+  overflow-wrap: anywhere;
+}
+.ticket__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+.ticket__stub {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  width: var(--stub-w, 9.5rem);
+  padding: 1rem;
+  border-left: 2px dashed var(--ink);
+  text-align: center;
+}
+.ticket__stub span {
+  font-size: var(--step--1);
+  color: var(--text-faint);
+}
+.ticket__stub strong {
+  font-family: var(--font-stamp);
+  font-size: var(--step-1);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-strong);
+  overflow-wrap: anywhere;
+}
+.ticket--cancelled,
+.ticket--expired {
+  opacity: 0.6;
+}
+@media (max-width: 560px) {
+  .ticket {
+    grid-template-columns: 1fr;
+  }
+  .ticket::before,
+  .ticket::after {
+    display: none;
+  }
+  .ticket__stub {
+    width: auto;
+    border-left: 0;
+    border-top: 2px dashed var(--ink);
+  }
+}

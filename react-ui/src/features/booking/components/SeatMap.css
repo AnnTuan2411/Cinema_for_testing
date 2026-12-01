@@ -1,0 +1,123 @@
+.seatmap {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: center;
+}
+.seatmap__screen {
+  width: min(100%, 34rem);
+  height: 3.2rem;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 0.3rem;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  border: var(--border-ink);
+  border-bottom: 0;
+  background: var(--bg-raised);
+}
+.seatmap__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.5rem;
+}
+.seatmap__grid {
+  display: grid;
+  gap: 0.45rem;
+  width: max-content;
+  margin-inline: auto;
+}
+.seatmap__row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.seatmap__label {
+  width: 1.2rem;
+  color: var(--text-faint);
+  font-size: var(--step--1);
+  text-align: center;
+}
+.seatmap__seats {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 2rem);
+  gap: 0.4rem;
+}
+/* cột giữa là lối đi */
+.seatmap__seats > .seat {
+  grid-row: 1;
+}
+.seat {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 1.9rem;
+  padding: 0;
+  transform: none; /* mọi ghế luôn cùng kích thước, không co giãn */
+  border: 1.5px solid var(--ink);
+  border-radius: 0.55rem 0.55rem 0.25rem 0.25rem;
+  background: var(--seat-available);
+  color: var(--text);
+  font-family: var(--font-stamp);
+  font-size: 0.66rem;
+  transition:
+    background-color 0.18s var(--ease-out),
+    transform 0.18s var(--ease-out),
+    border-color 0.18s var(--ease-out);
+}
+.seat--vip {
+  background: var(--seat-vip);
+  color: var(--text);
+}
+.seat:hover:not(:disabled) {
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.seat--selected {
+  background: var(--seat-selected);
+  border-color: var(--ink);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.seat--held {
+  background: var(--seat-held);
+  color: transparent;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    rgb(20 30 56 / 0.35) 4px 6px
+  );
+}
+.seat--booked {
+  background: var(--seat-booked);
+  color: transparent;
+  border-color: var(--ink);
+}
+.seat:disabled {
+  cursor: not-allowed;
+}
+.seat:disabled:not(.seat--held):not(.seat--booked):not(.seat--selected) {
+  opacity: 0.4;
+}
+
+.seat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+.seat-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.seat-legend .seat {
+  width: 1.2rem;
+  height: 1.1rem;
+  pointer-events: none;
+}

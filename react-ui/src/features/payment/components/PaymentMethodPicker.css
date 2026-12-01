@@ -1,0 +1,42 @@
+.pay-methods {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pay-methods legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+.pay-methods label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem 0.8rem;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out);
+}
+.pay-methods label:hover,
+.pay-methods label:focus-within {
+  border-color: var(--text-faint);
+}
+.pay-methods label.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg-raised));
+}
+.pay-methods input {
+  grid-row: span 2;
+  accent-color: var(--accent);
+}
+.pay-methods__hint {
+  grid-column: 2;
+  font-size: var(--step--1);
+  color: var(--text-faint);
+}

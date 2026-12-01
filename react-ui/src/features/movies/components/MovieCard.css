@@ -1,0 +1,87 @@
+/*
+ * Thẻ phim ĐỀU NHAU (UI-013): mọi thẻ trong một hàng cao bằng nhau dù tên dài/ngắn, nhiều/ít thể loại,
+ * có/không có điểm. Poster luôn tỉ lệ 2:3; tên và thể loại giữ chỗ cố định cho 2 dòng.
+ */
+.movie-card {
+  display: flex;
+  height: 100%;
+}
+.movie-card__spot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.6rem 1rem;
+  background: var(--surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-print);
+  transition:
+    box-shadow 0.15s var(--ease-out),
+    transform 0.15s var(--ease-out);
+}
+/* Hover: tấm vé "nhấc" nhẹ, bóng cứng dài ra (chỉ phản hồi thao tác, không hoạt ảnh nền) */
+.movie-card:hover .movie-card__spot {
+  box-shadow: 5px 5px 0 var(--accent);
+  transform: translate(-2px, -2px);
+}
+.movie-card:hover .movie-card__title {
+  color: var(--accent-strong);
+}
+.movie-card .poster {
+  flex: none;
+  width: 100%;
+}
+.movie-card__meta {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.9rem 0.4rem 0;
+  min-width: 0;
+}
+.movie-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(2 * 1.15em); /* luôn chừa đủ 2 dòng */
+  font-size: var(--step-1);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.movie-card__line {
+  display: flex;
+  flex-wrap: nowrap; /* một hàng duy nhất: độ tuổi · thời lượng · điểm */
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.7rem;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+.movie-card__age {
+  flex: none;
+  padding: 0.05rem 0.4rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-s);
+  color: var(--text);
+  font-weight: 600;
+}
+.movie-card__genres {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: calc(2 * 1.4em); /* luôn chừa đủ 2 dòng */
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--text-faint);
+}
+/* Tên phim đã có ngay dưới poster: poster minh hoạ trong thẻ không lặp lại dải tên */
+.movie-card .poster__title {
+  display: none;
+}

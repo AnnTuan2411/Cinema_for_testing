@@ -1,0 +1,26 @@
+.home-section {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+.home-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: var(--border-ink);
+}
+.home-section__head h2 {
+  font-size: var(--step-3);
+}
+.home-section__all {
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  font-size: var(--step--1);
+  transition: color 0.2s var(--ease-out);
+}
+.home-section__all:hover {
+  color: var(--accent-strong);
+}

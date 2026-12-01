@@ -1,0 +1,62 @@
+.movie-detail__hero {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  align-items: start;
+}
+.movie-detail__poster {
+  width: 100%;
+}
+.movie-detail__info {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+.movie-detail__title {
+  font-size: var(--step-4);
+  overflow-wrap: anywhere;
+}
+.movie-detail__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+}
+.movie-detail__h2 {
+  font-size: var(--step-1);
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.movie-detail__synopsis {
+  max-width: 62ch;
+  font-size: var(--step-1);
+  color: var(--text);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.movie-detail__showtimes {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.movie-detail__note {
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+@media (max-width: 720px) {
+  .movie-detail__hero {
+    grid-template-columns: 1fr;
+  }
+  .movie-detail__poster {
+    max-width: 14rem;
+  }
+}
+
+/* Tên phim đã là tiêu đề trang: poster minh hoạ không lặp lại dải tên */
+.movie-detail__poster .poster__title {
+  display: none;
+}

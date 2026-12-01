@@ -1,0 +1,18 @@
+# Bí mật và dữ liệu cục bộ (không bao giờ đẩy lên git)
+.env
+.secret_key
+*.db
+*.db-journal
+
+# Phụ thuộc và build
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+*.log

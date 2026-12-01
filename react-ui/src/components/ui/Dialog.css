@@ -1,0 +1,69 @@
+.dialog {
+  width: min(100% - 2rem, 28rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.dialog::backdrop {
+  background: rgb(20 30 56 / 0.62);
+  backdrop-filter: blur(4px);
+}
+.dialog[open] {
+  animation: dialog-in 0.28s var(--ease-out);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+.dialog__panel {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.5rem;
+}
+.dialog__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dialog__head h2 {
+  font-size: var(--step-2);
+}
+.dialog__close {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  border: var(--border-ink);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.dialog__close:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.dialog__body {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+.dialog__form {
+  display: grid;
+  gap: 1.1rem;
+}
+.dialog__actions {
+  display: grid;
+  gap: 0.6rem;
+}
+.dialog__error {
+  color: var(--danger);
+  font-size: var(--step--1);
+}

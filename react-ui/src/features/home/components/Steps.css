@@ -1,0 +1,47 @@
+.steps {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+.steps__title {
+  font-size: var(--step-3);
+  margin-bottom: 2rem;
+  max-width: 16ch;
+}
+/* Ba bước là một chuỗi thật nên đánh số; mỗi bước là một cuống vé nối tiếp nhau */
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--border-ink);
+  border-radius: var(--radius-m);
+  background: var(--bg-raised);
+}
+.steps__list li {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: 1.75rem 1.5rem;
+}
+.steps__list li + li {
+  border-left: 2px dashed var(--ink);
+}
+.steps__num {
+  font-family: var(--font-stamp);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-strong);
+}
+.steps__list h3 {
+  font-size: var(--step-2);
+}
+.steps__list p {
+  color: var(--text-muted);
+}
+@media (max-width: 720px) {
+  .steps__list li + li {
+    border-left: 0;
+    border-top: 2px dashed var(--ink);
+  }
+}
