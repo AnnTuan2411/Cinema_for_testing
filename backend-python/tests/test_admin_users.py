@@ -11,7 +11,7 @@ from tests.conftest import API, make_client
 
 def _user_with_profile() -> tuple[TestClient, str]:
     c = make_client()
-    email = f"adm-{secrets.token_hex(4)}@example.com"
+    email = f"adm{secrets.token_hex(3)}@ex.vn"
     c.post(f"{API}/auth/register", json={
         "email": email, "password": "Passw0rd-123", "full_name": "Vũ Thị Danh Sách"})
     c.put(f"{API}/profile", json={

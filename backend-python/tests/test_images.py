@@ -21,7 +21,7 @@ def _img(fmt: str = "PNG", size: tuple[int, int] = (900, 500)) -> bytes:
 
 def _movie(admin: TestClient) -> int:
     res = admin.post(f"{API}/admin/movies", json={
-        "title": "Phim Có Ảnh", "synopsis": "x", "genres": ["drama"], "duration_minutes": 90,
+        "title": "Phim Có Ảnh", "synopsis": "Nội dung phim thử", "genres": ["drama"], "duration_minutes": 90,
         "age_rating": "P", "release_date": "2020-01-01", "poster_hue": 10, "score": 5})
     assert res.status_code == 201, res.text
     return res.json()["id"]
@@ -79,7 +79,7 @@ def test_editing_movie_text_keeps_the_poster(admin_client: TestClient) -> None:
     mid = _movie(admin_client)
     admin_client.put(f"{API}/admin/movies/{mid}/poster", content=_img(), headers=OCTET)
     res = admin_client.put(f"{API}/admin/movies/{mid}", json={
-        "title": "Đổi Tên", "synopsis": "y", "genres": ["comedy"], "duration_minutes": 95,
+        "title": "Đổi Tên", "synopsis": "Nội dung phim thử", "genres": ["comedy"], "duration_minutes": 95,
         "age_rating": "T13", "release_date": "2020-02-02", "poster_hue": 50, "score": 6})
     assert res.json()["poster_version"] == 1
     assert make_client().get(f"{API}/movies/{mid}/poster").status_code == 200

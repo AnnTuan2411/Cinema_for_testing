@@ -9,6 +9,7 @@ import {
   type ComboKind,
 } from '@/features/concessions';
 import { useI18n } from '@/i18n';
+import { validateContent } from '@/lib/validation';
 
 import type { ImageChange } from '../types';
 import './Admin.css';
@@ -36,9 +37,13 @@ export function ComboForm({ initial, busy, error, onSubmit, onCancel }: ComboFor
   const [active, setActive] = useState(initial?.is_active ?? true);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imageRemoved, setImageRemoved] = useState(false);
+  const [localError, setLocalError] = useState<string | null>(null);
 
   function submit(event: FormEvent) {
     event.preventDefault();
+    const invalid = validateContent(description, true);
+    setLocalError(invalid ? t(invalid) : null);
+    if (invalid) return;
     onSubmit(
       {
         name: name.trim(),
@@ -128,9 +133,9 @@ export function ComboForm({ initial, busy, error, onSubmit, onCancel }: ComboFor
         <input type="checkbox" checked={active} onChange={(e) => setActive(e.target.checked)} />
         {t('admin.combo.active')}
       </label>
-      {error ? (
+      {(localError ?? error) ? (
         <p className="admin-error" role="alert">
-          {error}
+          {localError ?? error}
         </p>
       ) : null}
       <div className="admin-form__actions">

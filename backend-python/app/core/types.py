@@ -6,10 +6,16 @@ import re
 import unicodedata
 from typing import Annotated
 
-from pydantic import AfterValidator, StringConstraints
+from pydantic import AfterValidator, EmailStr, StringConstraints
 
 _CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​-‏ -‮⁦-⁩]")
-_PERSON_NAME = re.compile(r"^[^\W\d_]+(?:[ .'\-][^\W\d_]+)*\.?$")
+_NAME_CHARS = re.compile(r"^[^\W\d_]|['\- ]")  # chữ cái Unicode, nháy đơn, gạch nối, khoảng trắng
+_LETTER = re.compile(r"[^\W\d_]")
+_SPACES = re.compile(r"\s+")
+
+# Độ dài chốt với chủ dự án (2026-12-02): ô ngắn (email, mật khẩu, họ tên) 8–20; ô nội dung/mô tả 8–200.
+SHORT_MIN, SHORT_MAX = 8, 20
+TEXT_MIN, TEXT_MAX = 8, 200
 
 
 def clean_text(value: str) -> str:
@@ -18,10 +24,37 @@ def clean_text(value: str) -> str:
 
 
 def validate_person_name(value: str) -> str:
-    value = clean_text(value)
-    if not _PERSON_NAME.match(value):
+    """Họ tên: bỏ khoảng trắng thừa, chỉ chữ cái/khoảng trắng/'/-, mỗi phần có chữ cái, 8–20 ký tự."""
+    value = _SPACES.sub(" ", clean_text(value)).strip()
+    if not value:
         raise ValueError("invalid_name")
+    if not all(_NAME_CHARS.match(ch) for ch in value):
+        raise ValueError("invalid_name")
+    if not all(_LETTER.search(part) for part in value.split(" ")):
+        raise ValueError("invalid_name")
+    if not SHORT_MIN <= len(value) <= SHORT_MAX:
+        raise ValueError("invalid_length")
     return value
+
+
+def validate_email_length(value: str) -> str:
+    if not SHORT_MIN <= len(value) <= SHORT_MAX:
+        raise ValueError("invalid_length")
+    return value
+
+
+def validate_content(value: str) -> str:
+    """Nội dung/mô tả: sau khi làm sạch phải dài 8–200 ký tự."""
+    value = clean_text(value)
+    if not TEXT_MIN <= len(value) <= TEXT_MAX:
+        raise ValueError("invalid_length")
+    return value
+
+
+def validate_optional_content(value: str) -> str:
+    """Như `validate_content` nhưng cho phép để trống (mô tả không bắt buộc)."""
+    value = clean_text(value)
+    return value if not value else validate_content(value)
 
 
 _PHONE_SEPARATORS = re.compile(r"[\s.\-()]")
@@ -49,3 +82,6 @@ PhoneNumber = Annotated[str, AfterValidator(validate_phone)]
 # PIN xác nhận vé tại rạp: đúng 6 chữ số ASCII (không phải mật khẩu tài khoản).
 Pin = Annotated[str, StringConstraints(pattern=r"^[0-9]{6}$")]
 PersonName = Annotated[str, AfterValidator(validate_person_name)]
+Content = Annotated[str, AfterValidator(validate_content)]
+OptionalContent = Annotated[str, AfterValidator(validate_optional_content)]
+LengthLimitedEmail = Annotated[EmailStr, AfterValidator(validate_email_length)]

@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button, Field } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { ApiError } from '@/lib/http';
+import { validateEmailLength, validateNewPassword } from '@/lib/validation';
 
 import { useAuth } from '../useAuth';
 import './AuthForm.css';
@@ -22,6 +23,8 @@ export function LoginForm() {
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
+    const invalid = validateEmailLength(email) ?? validateNewPassword(password);
+    if (invalid) return setError(t(invalid));
     setBusy(true);
     setError(null);
     try {
@@ -44,6 +47,7 @@ export function LoginForm() {
             type="email"
             autoComplete="email"
             required
+            maxLength={20}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -52,6 +56,7 @@ export function LoginForm() {
             type="password"
             autoComplete="current-password"
             required
+            maxLength={20}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />

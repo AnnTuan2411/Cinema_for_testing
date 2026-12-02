@@ -138,9 +138,16 @@ export const en: Record<TranslationKey, string> = {
   'auth.register.switch': 'Already have an account?',
   'auth.email': 'Email',
   'auth.password': 'Password',
-  'auth.passwordHint': '8 to 72 characters.',
+  'auth.passwordHint': '8 to 20 characters.',
   'auth.fullName': 'Full name',
-  'auth.fullNameHint': 'Letters, spaces, dots, hyphens and apostrophes only.',
+  'auth.fullNameHint': 'Letters, spaces, apostrophes and hyphens; 8–20 characters.',
+  'validation.nameRequired': 'Please enter your full name.',
+  'validation.nameChars':
+    "Full name may only contain letters, spaces, apostrophes (') and hyphens (-); each part needs a letter.",
+  'validation.nameLength': 'Full name must be 8 to 20 characters.',
+  'validation.emailLength': 'Email must be 8 to 20 characters.',
+  'validation.passwordLength': 'Password must be 8 to 20 characters.',
+  'validation.contentLength': 'Content must be 8 to 200 characters.',
   'auth.submitting': 'Working…',
 
   'admin.title': 'Admin',

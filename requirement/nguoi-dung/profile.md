@@ -7,7 +7,7 @@ Module backend: `users` (thêm router `/profile`). Frontend: `features/profile`.
 |----|-------|---------|
 | PRF-001 | Người dùng đăng nhập xem và sửa: họ tên, số điện thoại, ngày sinh, giới tính | P0 |
 | PRF-002 | Email chỉ hiển thị, không đổi được | P0 |
-| PRF-003 | Đổi mật khẩu: nhập mật khẩu hiện tại + mật khẩu mới (8–72 byte) + nhập lại | P0 |
+| PRF-003 | Đổi mật khẩu: nhập mật khẩu hiện tại + mật khẩu mới (**8–20 ký tự**) + nhập lại | P0 |
 | PRF-004 | Sau khi lưu, tên trên header cập nhật ngay | P1 |
 | PRF-005 | Trang `/profile` chỉ cho người đã đăng nhập; chứa cả thẻ thành viên ([membership.md](membership.md)) | P0 |
 

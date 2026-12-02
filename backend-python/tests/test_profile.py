@@ -11,7 +11,7 @@ from tests.conftest import API, make_client
 
 def _new_user() -> tuple[TestClient, str]:
     c = make_client()
-    email = f"prf-{secrets.token_hex(4)}@example.com"
+    email = f"prf{secrets.token_hex(3)}@ex.vn"
     res = c.post(f"{API}/auth/register", json={
         "email": email, "password": "Passw0rd-123", "full_name": "Nguyễn Văn An"})
     assert res.status_code == 201, res.text
@@ -20,7 +20,7 @@ def _new_user() -> tuple[TestClient, str]:
 
 def test_profile_requires_login() -> None:
     assert make_client().get(f"{API}/profile").status_code == 401
-    assert make_client().put(f"{API}/profile", json={"full_name": "An Bình"}).status_code == 401
+    assert make_client().put(f"{API}/profile", json={"full_name": "Nguyễn An Bình"}).status_code == 401
 
 
 def test_update_profile_normalizes_phone_and_keeps_email() -> None:
@@ -38,14 +38,14 @@ def test_update_profile_normalizes_phone_and_keeps_email() -> None:
 
 def test_blank_phone_clears_it_and_optional_fields_can_be_null() -> None:
     c, _ = _new_user()
-    c.put(f"{API}/profile", json={"full_name": "An Bình", "phone": "0987654321"})
-    res = c.put(f"{API}/profile", json={"full_name": "An Bình", "phone": "  ", "gender": None})
+    c.put(f"{API}/profile", json={"full_name": "Nguyễn An Bình", "phone": "0987654321"})
+    res = c.put(f"{API}/profile", json={"full_name": "Nguyễn An Bình", "phone": "  ", "gender": None})
     assert res.status_code == 200 and res.json()["phone"] is None and res.json()["gender"] is None
 
 
 def test_invalid_profile_values_rejected() -> None:
     c, _ = _new_user()
-    base = {"full_name": "An Bình"}
+    base = {"full_name": "Nguyễn An Bình"}
     for bad in (
         {"phone": "12345"},
         {"phone": "0212345678"},  # đầu số không phải di động
@@ -62,7 +62,7 @@ def test_invalid_profile_values_rejected() -> None:
 
 def test_email_cannot_be_changed_through_profile() -> None:
     c, email = _new_user()
-    res = c.put(f"{API}/profile", json={"full_name": "An Bình", "email": "hacker@example.com"})
+    res = c.put(f"{API}/profile", json={"full_name": "Nguyễn An Bình", "email": "hacker@example.com"})
     assert res.status_code == 200 and res.json()["email"] == email
 
 

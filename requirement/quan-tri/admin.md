@@ -22,6 +22,7 @@ Module backend: `admin` (gọi service của `movies`, `showtimes`, `bookings`).
 | ADM-014 | Bấm **Thêm mới / Sửa** thì trang **tự cuộn lên** tới form (chừa chỗ cho header cố định, mượt, tôn trọng `prefers-reduced-motion`) và đưa con trỏ vào ô đầu tiên; admin không phải tự cuộn | P0 |
 | ADM-015 | **Nút trong bảng admin dùng icon**: Sửa = icon bút, Xoá = icon thùng rác (nút vuông, có `aria-label` + tooltip "Sửa"/"Xoá" để trình đọc màn hình và người dùng vẫn biết chức năng); nút **"Thêm mới +"** có icon dấu cộng sau chữ; **ô tìm kiếm có icon kính lúp** bên trái. Icon là SVG tĩnh trong mã nguồn (không thư viện, không inline style, tương thích CSP) | P1 |
 | ADM-016 | **Admin bị chặn ngay ở giao diện** khỏi các trang đặt vé (`/booking/:id`), thanh toán (`/checkout/:id`), menu bắp nước (`/menu`) và Vé của tôi (`/tickets`): vào là tự chuyển về `/admin`; menu Menu và Vé của tôi cũng ẩn với admin. Khách và người dùng thường vẫn vào bình thường. Máy chủ vẫn là lớp chặn thật (403 `admin_cannot_book`) | P0 |
+| ADM-017 | **Ô nội dung/mô tả** (mô tả combo, nội dung phim) dài **8–200** ký tự sau khi làm sạch; mô tả combo được để trống. Ô ngắn khác giữ như cũ (tên phim ≤ 200, tên combo ≤ 80) — chưa nằm trong quy tắc 8–20. Kiểm tra ở form (thông báo rõ) và ở server | P0 |
 | ADM-005 | Người không phải admin: API trả 403, giao diện chuyển hướng | P0 |
 
 ## Quyết định: không khoá nick

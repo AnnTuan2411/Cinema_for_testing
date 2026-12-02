@@ -32,8 +32,8 @@ def test_duplicate_email_and_bad_password(client: TestClient) -> None:
 
 def test_weak_inputs_rejected(client: TestClient) -> None:
     short = make_client().post(f"{API}/auth/register", json={
-        "email": "s@example.com", "password": "short", "full_name": "An Bình"})
+        "email": "s@example.com", "password": "short", "full_name": "Nguyễn An Bình"})
     assert short.status_code == 422
     long_pw = make_client().post(f"{API}/auth/register", json={
-        "email": "l@example.com", "password": "é" * 40, "full_name": "An Bình"})
+        "email": "l@example.com", "password": "é" * 40, "full_name": "Nguyễn An Bình"})
     assert long_pw.status_code == 422  # > 72 byte

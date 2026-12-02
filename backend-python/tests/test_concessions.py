@@ -20,7 +20,7 @@ def _combos(client: TestClient) -> list[dict]:
 def _user() -> TestClient:
     c = make_client()
     c.post(f"{API}/auth/register", json={
-        "email": f"con-{secrets.token_hex(4)}@example.com",
+        "email": f"con{secrets.token_hex(3)}@ex.vn",
         "password": "Passw0rd-123", "full_name": "Phạm Văn Bắp"})
     return c
 

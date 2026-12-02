@@ -3,9 +3,9 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 
-from app.core.types import Pin
+from app.core.types import LengthLimitedEmail, Pin
 from app.modules.showtimes.schemas import ShowtimeOut
 
 BookingStatus = Literal["pending", "paid", "cancelled", "expired"]
@@ -33,13 +33,13 @@ class BookingItemOut(BaseModel):
 class GuestDetails(BaseModel):
     """Email + PIN khách nhập ở bước thanh toán (GST-004)."""
 
-    email: EmailStr
+    email: LengthLimitedEmail
     pin: Pin
 
 
 class LookupIn(BaseModel):
     ticket_code: str = Field(min_length=6, max_length=12)
-    email: EmailStr
+    email: LengthLimitedEmail
     pin: Pin
 
 

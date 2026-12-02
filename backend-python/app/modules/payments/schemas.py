@@ -3,9 +3,9 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, Field
 
-from app.core.types import Pin
+from app.core.types import LengthLimitedEmail, Pin
 
 PaymentMethod = Literal["card", "ewallet", "bank_transfer"]
 
@@ -14,7 +14,7 @@ class PaymentIn(BaseModel):
     booking_id: int = Field(ge=1)
     method: PaymentMethod
     # Chỉ bắt buộc với đơn của khách (GST-004); người đăng nhập bỏ qua.
-    email: EmailStr | None = None
+    email: LengthLimitedEmail | None = None
     pin: Pin | None = None
 
 

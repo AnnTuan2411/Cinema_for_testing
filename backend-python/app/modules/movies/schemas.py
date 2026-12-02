@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator
 
-from app.core.types import PlainText
+from app.core.types import Content, PlainText
 from app.modules.movies.models import GENRES
 
 AgeRating = Literal["P", "T13", "T16", "T18"]
@@ -14,7 +14,7 @@ MovieStatus = Literal["now_showing", "coming_soon"]
 
 class MovieBase(BaseModel):
     title: PlainText = Field(min_length=1, max_length=200)
-    synopsis: PlainText = Field(min_length=1, max_length=4000)
+    synopsis: Content
     genres: list[str] = Field(min_length=1, max_length=4)
     duration_minutes: int = Field(ge=30, le=300)
     age_rating: AgeRating

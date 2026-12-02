@@ -10,6 +10,7 @@ import {
   type MovieInput,
 } from '@/features/movies';
 import { useI18n } from '@/i18n';
+import { validateContent } from '@/lib/validation';
 
 import type { ImageChange } from '../types';
 import './Admin.css';
@@ -42,6 +43,7 @@ export function MovieForm({ initial, busy, error, onSubmit, onCancel }: MovieFor
   const [score, setScore] = useState(String(initial?.score ?? 7));
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imageRemoved, setImageRemoved] = useState(false);
+  const [localError, setLocalError] = useState<string | null>(null);
 
   function toggleGenre(genre: string) {
     setGenres((current) =>
@@ -55,6 +57,9 @@ export function MovieForm({ initial, busy, error, onSubmit, onCancel }: MovieFor
 
   function submit(event: FormEvent) {
     event.preventDefault();
+    const invalid = validateContent(synopsis);
+    setLocalError(invalid ? t(invalid) : null);
+    if (invalid) return;
     onSubmit(
       {
         title: title.trim(),
@@ -99,7 +104,7 @@ export function MovieForm({ initial, busy, error, onSubmit, onCancel }: MovieFor
         <textarea
           id={synopsisId}
           required
-          maxLength={4000}
+          maxLength={200}
           value={synopsis}
           onChange={(e) => setSynopsis(e.target.value)}
         />
@@ -155,9 +160,9 @@ export function MovieForm({ initial, busy, error, onSubmit, onCancel }: MovieFor
           onChange={(e) => setScore(e.target.value)}
         />
       </div>
-      {error ? (
+      {(localError ?? error) ? (
         <p className="admin-error" role="alert">
-          {error}
+          {localError ?? error}
         </p>
       ) : null}
       <div className="admin-form__actions">

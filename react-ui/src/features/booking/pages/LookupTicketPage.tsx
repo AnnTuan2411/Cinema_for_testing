@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { Button, Field } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { ApiError } from '@/lib/http';
+import { validateEmailLength } from '@/lib/validation';
 
 import { TicketCard } from '../components/TicketCard';
 import { useLookupTicket } from '../hooks';
@@ -15,15 +16,21 @@ export default function LookupTicketPage() {
   const [code, setCode] = useState('');
   const [email, setEmail] = useState('');
   const [pin, setPin] = useState('');
+  const [localError, setLocalError] = useState<string | null>(null);
 
   function submit(event: FormEvent) {
     event.preventDefault();
+    const invalid = validateEmailLength(email);
+    setLocalError(invalid ? t(invalid) : null);
+    if (invalid) return;
     lookup.mutate({ ticket_code: code.trim(), email: email.trim(), pin });
   }
 
-  const error = lookup.error
-    ? tError(lookup.error instanceof ApiError ? lookup.error.code : 'unknown')
-    : null;
+  const error =
+    localError ??
+    (lookup.error
+      ? tError(lookup.error instanceof ApiError ? lookup.error.code : 'unknown')
+      : null);
 
   return (
     <div className="container page lookup">
@@ -43,6 +50,7 @@ export default function LookupTicketPage() {
           type="email"
           autoComplete="email"
           required
+          maxLength={20}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />

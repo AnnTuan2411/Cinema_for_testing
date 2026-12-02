@@ -4,6 +4,7 @@ import { Button, DatePicker, Field, FieldShell, Select } from '@/components/ui';
 import { useAuth, type Gender, type User } from '@/features/auth';
 import { useI18n } from '@/i18n';
 import { ApiError } from '@/lib/http';
+import { normalizeName, validateFullName } from '@/lib/validation';
 
 import { profileApi } from '../api';
 import './Profile.css';
@@ -27,12 +28,14 @@ export function ProfileForm({ user }: { user: User }) {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    const invalid = validateFullName(fullName);
+    if (invalid) return setError(t(invalid));
     setBusy(true);
     setError(null);
     setSaved(false);
     try {
       const updated = await profileApi.update({
-        full_name: fullName.trim(),
+        full_name: normalizeName(fullName),
         phone: phone.trim() || null,
         birth_date: birthDate || null,
         gender: gender || null,
@@ -64,7 +67,7 @@ export function ProfileForm({ user }: { user: User }) {
         hint={t('auth.fullNameHint')}
         autoComplete="name"
         required
-        maxLength={100}
+        maxLength={20}
         value={fullName}
         onChange={(e) => setFullName(e.target.value)}
       />
@@ -110,7 +113,7 @@ export function ProfileForm({ user }: { user: User }) {
           {t('profile.saved')}
         </p>
       ) : null}
-      <Button type="submit" disabled={busy || fullName.trim().length < 2}>
+      <Button type="submit" disabled={busy || !fullName.trim()}>
         {busy ? t('auth.submitting') : t('common.save')}
       </Button>
     </form>

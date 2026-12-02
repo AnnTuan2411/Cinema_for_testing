@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 
 import { Button, Dialog, Field } from '@/components/ui';
 import { useI18n } from '@/i18n';
+import { validateEmailLength } from '@/lib/validation';
 
 import type { GuestDetailsInput } from '../types';
 
@@ -33,6 +34,8 @@ export function GuestDetailsDialog({
 
   function submit(event: FormEvent) {
     event.preventDefault();
+    const invalid = validateEmailLength(email);
+    if (invalid) return setLocalError(t(invalid));
     if (!PIN_PATTERN.test(pin)) return setLocalError(t('payment.guest.pinFormat'));
     if (pin !== confirm) return setLocalError(t('payment.guest.pinMismatch'));
     setLocalError(null);
@@ -50,6 +53,7 @@ export function GuestDetailsDialog({
           type="email"
           autoComplete="email"
           required
+          maxLength={20}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />

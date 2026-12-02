@@ -113,7 +113,7 @@ def test_other_user_cannot_see_booking(client: TestClient, user_client: TestClie
     booking = _book(user_client, st["id"], [seat]).json()
     stranger = make_client()
     stranger.post(f"{API}/auth/register", json={
-        "email": "stranger@example.com", "password": "Passw0rd-123", "full_name": "Lê Văn Cường"})
+        "email": "stranger@ex.com", "password": "Passw0rd-123", "full_name": "Lê Văn Cường"})
     assert stranger.get(f"{API}/bookings/{booking['id']}").status_code == 404
 
 

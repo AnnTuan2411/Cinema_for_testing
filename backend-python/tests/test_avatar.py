@@ -16,7 +16,7 @@ OCTET = {"Content-Type": "application/octet-stream"}
 def _user() -> TestClient:
     c = make_client()
     c.post(f"{API}/auth/register", json={
-        "email": f"av-{secrets.token_hex(4)}@example.com",
+        "email": f"av{secrets.token_hex(3)}@ex.vn",
         "password": "Passw0rd-123", "full_name": "Đỗ Thị Ảnh"})
     return c
 

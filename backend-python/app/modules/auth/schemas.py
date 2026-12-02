@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, Field, field_validator
 
-from app.core.types import PersonName
+from app.core.types import SHORT_MAX, SHORT_MIN, LengthLimitedEmail, PersonName
 
 
 def _check_password_bytes(value: str) -> str:
@@ -12,13 +12,13 @@ def _check_password_bytes(value: str) -> str:
 
 
 class RegisterIn(BaseModel):
-    email: EmailStr
-    password: str = Field(min_length=8, max_length=72)
-    full_name: PersonName = Field(min_length=2, max_length=100)
+    email: LengthLimitedEmail
+    password: str = Field(min_length=SHORT_MIN, max_length=SHORT_MAX)
+    full_name: PersonName
 
     _pw = field_validator("password")(_check_password_bytes)
 
 
 class LoginIn(BaseModel):
-    email: EmailStr
-    password: str = Field(min_length=1, max_length=72)
+    email: LengthLimitedEmail
+    password: str = Field(min_length=SHORT_MIN, max_length=SHORT_MAX)

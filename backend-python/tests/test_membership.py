@@ -44,7 +44,7 @@ def test_progress_to_next_tier() -> None:
 def _member() -> TestClient:
     c = make_client()
     res = c.post(f"{API}/auth/register", json={
-        "email": f"mem-{secrets.token_hex(4)}@example.com",
+        "email": f"mem{secrets.token_hex(3)}@ex.vn",
         "password": "Passw0rd-123", "full_name": "Lê Thị Hoa"})
     assert res.status_code == 201
     return c

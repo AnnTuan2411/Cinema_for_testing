@@ -43,7 +43,7 @@ def user_client(client: TestClient) -> Iterator[TestClient]:
     import secrets
 
     c = make_client()
-    email = f"user-{secrets.token_hex(4)}@example.com"
+    email = f"user{secrets.token_hex(3)}@ex.vn"
     res = c.post(f"{API}/auth/register", json={
         "email": email, "password": "Passw0rd-123", "full_name": "Nguyễn Văn An"})
     assert res.status_code == 201, res.text

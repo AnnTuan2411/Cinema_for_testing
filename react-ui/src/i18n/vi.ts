@@ -136,9 +136,16 @@ export const vi = {
   'auth.register.switch': 'Đã có tài khoản?',
   'auth.email': 'Email',
   'auth.password': 'Mật khẩu',
-  'auth.passwordHint': 'Từ 8 đến 72 ký tự.',
+  'auth.passwordHint': 'Từ 8 đến 20 ký tự.',
   'auth.fullName': 'Họ và tên',
-  'auth.fullNameHint': 'Chỉ gồm chữ cái, khoảng trắng, dấu chấm, gạch nối và dấu nháy.',
+  'auth.fullNameHint': 'Chữ cái, khoảng trắng, dấu nháy đơn và gạch nối; 8–20 ký tự.',
+  'validation.nameRequired': 'Vui lòng nhập họ và tên.',
+  'validation.nameChars':
+    "Họ và tên chỉ gồm chữ cái, khoảng trắng, dấu nháy đơn (') và gạch nối (-); mỗi phần phải có chữ cái.",
+  'validation.nameLength': 'Họ và tên phải từ 8 đến 20 ký tự.',
+  'validation.emailLength': 'Email phải từ 8 đến 20 ký tự.',
+  'validation.passwordLength': 'Mật khẩu phải từ 8 đến 20 ký tự.',
+  'validation.contentLength': 'Nội dung phải từ 8 đến 200 ký tự.',
   'auth.submitting': 'Đang xử lý…',
 
   'admin.title': 'Quản trị',

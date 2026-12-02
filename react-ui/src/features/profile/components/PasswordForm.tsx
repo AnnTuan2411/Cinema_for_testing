@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { Button, Field } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { ApiError } from '@/lib/http';
+import { validateNewPassword } from '@/lib/validation';
 
 import { profileApi } from '../api';
 import './Profile.css';
@@ -20,6 +21,8 @@ export function PasswordForm() {
   async function submit(event: FormEvent) {
     event.preventDefault();
     setDone(false);
+    const invalid = validateNewPassword(next);
+    if (invalid) return setError(t(invalid));
     if (next !== confirm) return setError(t('profile.password.mismatch'));
     setBusy(true);
     setError(null);
@@ -54,7 +57,7 @@ export function PasswordForm() {
         autoComplete="new-password"
         required
         minLength={8}
-        maxLength={72}
+        maxLength={20}
         value={next}
         onChange={(e) => setNext(e.target.value)}
       />
@@ -63,7 +66,7 @@ export function PasswordForm() {
         type="password"
         autoComplete="new-password"
         required
-        maxLength={72}
+        maxLength={20}
         value={confirm}
         onChange={(e) => setConfirm(e.target.value)}
       />

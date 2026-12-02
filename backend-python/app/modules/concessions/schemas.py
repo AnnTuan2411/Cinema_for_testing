@@ -4,14 +4,14 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.core.types import PlainText
+from app.core.types import OptionalContent, PlainText
 
 ComboKind = Literal["popcorn", "drink", "combo"]
 
 
 class ComboIn(BaseModel):
     name: PlainText = Field(min_length=1, max_length=80)
-    description: PlainText = Field(default="", max_length=200)
+    description: OptionalContent = ""
     price_vnd: int = Field(ge=5_000, le=2_000_000)
     kind: ComboKind = "combo"
     hue: int = Field(default=30, ge=0, le=359)

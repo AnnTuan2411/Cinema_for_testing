@@ -5,7 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.core.types import PersonName, PhoneNumber, validate_password_bytes
+from app.core.types import SHORT_MAX, SHORT_MIN, PersonName, PhoneNumber, validate_password_bytes
 
 Gender = Literal["male", "female", "other"]
 MIN_BIRTH_DATE = date(1900, 1, 1)
@@ -42,7 +42,7 @@ class AdminUserOut(BaseModel):
 class ProfileUpdate(BaseModel):
     """PRF-001: email không nằm ở đây vì không đổi được (PRF-002)."""
 
-    full_name: PersonName = Field(min_length=2, max_length=100)
+    full_name: PersonName
     phone: PhoneNumber | None = None
     birth_date: date | None = None
     gender: Gender | None = None
@@ -62,6 +62,6 @@ class ProfileUpdate(BaseModel):
 
 class PasswordChange(BaseModel):
     current_password: str = Field(min_length=1, max_length=72)
-    new_password: str = Field(min_length=8, max_length=72)
+    new_password: str = Field(min_length=SHORT_MIN, max_length=SHORT_MAX)
 
     _bytes = field_validator("new_password")(validate_password_bytes)

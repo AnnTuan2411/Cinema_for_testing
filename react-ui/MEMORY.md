@@ -2,6 +2,7 @@
 
 Nhật ký cập nhật. Mới nhất ở trên cùng.
 
+- 2026-12-02 – `lib/validation.ts` (+test) kiểm họ tên/email/mật khẩu/nội dung; gắn vào RegisterForm, ProfileForm, PasswordForm, GuestDetailsDialog, ComboForm, MovieForm (maxLength 20/200, thông báo `validation.*` vi+en). 97 test, tsc, lint, build đạt.
 - 2026-11-26 – Realtime: `lib/useEventStream.ts` (EventSource, withCredentials, bỏ `ready` đầu, tải lại khi nối lại, null path = không mở) + test 4 case; `useSeatMap` (dự phòng 60s thay 15s), `useBooking`, `useMyBookings`, `AdminLayout` đăng ký kênh rồi `invalidateQueries`; export `API_BASE`. 91 test, tsc, lint đạt.
 - 2026-11-26 – `SeatMap.tsx`: nhãn trong nút ghế dùng `seat.code` thay `seat.col`. Xem thật trên trang chọn ghế: nhãn A1…H15 vừa ô 32px. 87 test đạt.
 - 2026-11-26 – `tokens.css` `--seat-booked: #e8923a` (cam), `SeatMap.css` ghế đã bán viền mực. 87 test, build + security-check đạt.

@@ -91,7 +91,7 @@ def test_stored_text_is_returned_as_plain_json_not_html(admin_client: TestClient
 
 def test_control_and_bidi_chars_are_stripped(admin_client: TestClient) -> None:
     res = admin_client.post(f"{API}/admin/movies", json={
-        "title": "A‮B\x00C", "synopsis": "ok", "genres": ["drama"],
+        "title": "A‮B\x00C", "synopsis": "Nội dung phim thử", "genres": ["drama"],
         "duration_minutes": 90, "age_rating": "P", "release_date": "2020-01-01",
         "poster_hue": 10, "score": 5})
     assert res.json()["title"] == "ABC"
