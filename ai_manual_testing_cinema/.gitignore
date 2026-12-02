@@ -1,0 +1,10 @@
+.env
+.claude/
+plans/
+prompts/
+scripts/
+reports/
+.allure/
+.playwright-mcp/
+node_modules/
+CLAUDE.md
